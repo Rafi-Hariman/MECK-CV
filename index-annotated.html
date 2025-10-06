@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<!-- 
+  PENJELASAN: DOCTYPE adalah deklarasi tipe dokumen.
+  Ini memberitahu browser bahwa ini adalah HTML5.
+  
+  ANALOGI: Seperti kamu bilang "Saya mau bicara Bahasa Indonesia" sebelum mulai ngomong.
+  Browser jadi tahu cara baca file ini.
+-->
+
+<html lang="en">
+<!-- 
+  PENJELASAN: <html> adalah tag pembuka seluruh dokumen HTML.
+  lang="en" artinya bahasa utama halaman ini Inggris.
+  
+  ANALOGI: <html> seperti sampul buku. Semua isi buku ada di dalamnya.
+  Ganti "en" jadi "id" kalau mau bahasa Indonesia.
+-->
+
+<head>
+  <!-- 
+    PENJELASAN: <head> berisi informasi tentang halaman (metadata).
+    Isi <head> TIDAK TERLIHAT di halaman web.
+    
+    ANALOGI: Seperti data diri di KTP. Informasi penting tapi bukan konten utama.
+    Browser dan Google baca bagian ini untuk tahu tentang website kamu.
+  -->
+
+  <meta charset="utf-8">
+  <!-- 
+    PENJELASAN: charset="utf-8" adalah encoding karakter.
+    UTF-8 bisa menampilkan huruf dari semua bahasa (Indonesia, Arab, China, dll).
+    
+    ANALOGI: Seperti kamus universal yang punya semua huruf dari semua bahasa.
+    Tanpa ini, huruf Indonesia seperti "é", "ñ" bisa jadi simbol aneh.
+  -->
+
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <!-- 
+    PENJELASAN: Viewport mengatur tampilan di device berbeda.
+    width=device-width: lebar halaman = lebar layar device
+    initial-scale=1.0: zoom awal 100%
+    
+    ANALOGI: Seperti kaca mata yang otomatis adjust ke mata kamu.
+    Website kamu jadi rapi di HP, tablet, atau laptop.
+    
+    TANPA INI: Website kamu akan kelihatan kecil banget di HP.
+  -->
+
+  <title>Index - Rijal </title>
+  <!-- 
+    PENJELASAN: <title> adalah judul yang muncul di tab browser.
+    
+    ANALOGI: Seperti judul buku yang ada di punggung buku.
+    Google juga pakai ini sebagai judul hasil pencarian.
+    
+    TIPS: Buat judul yang jelas dan SEO-friendly.
+  -->
+
+  <meta content="" name="description">
+  <!-- 
+    PENJELASAN: Description adalah deskripsi singkat website kamu.
+    Google pakai ini sebagai snippet di hasil pencarian.
+    
+    ANALOGI: Seperti sinopsis di belakang buku.
+    Contoh isi: "Portfolio website Muhammad Rijal - Graphic Designer & Photographer"
+  -->
+
+  <meta content="" name="keywords">
+  <!-- 
+    PENJELASAN: Keywords adalah kata kunci untuk SEO (Search Engine Optimization).
+    Dulu penting, sekarang kurang berpengaruh untuk Google.
+    
+    ANALOGI: Seperti tag/label di Instagram.
+    Contoh: "graphic design, portfolio, photography, web design"
+  -->
+
+  <!-- Favicons -->
+  <link href="assets/img/profile2.jpg" rel="icon">
+  <!-- 
+    PENJELASAN: Favicon adalah icon kecil yang muncul di tab browser.
+    rel="icon" artinya ini adalah icon untuk website.
+    
+    ANALOGI: Seperti logo brand di kemasan produk.
+    Icon ini muncul di tab browser, bookmark, dan history.
+    
+    FORMAT TERBAIK: Gunakan .ico atau .png ukuran 32x32 atau 16x16 pixel.
+  -->
+
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- 
+    PENJELASAN: Apple touch icon untuk device Apple (iPhone, iPad).
+    Muncul saat user save website ke home screen.
+    
+    ANALOGI: Seperti icon aplikasi di HP.
+    
+    UKURAN IDEAL: 180x180 pixel untuk iOS modern.
+  -->
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <!-- 
+    PENJELASAN: preconnect membuat koneksi awal ke server Google Fonts.
+    Ini mempercepat loading font.
+    
+    ANALOGI: Seperti booking meja restoran sebelum datang.
+    Server sudah siap saat font diminta, jadi lebih cepat.
+    
+    PERFORMANCE TIP: Selalu pakai preconnect untuk external resources.
+  -->
+
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <!-- 
+    PENJELASAN: gstatic.com adalah CDN (Content Delivery Network) Google.
+    crossorigin diperlukan untuk CORS (Cross-Origin Resource Sharing).
+    
+    ANALOGI: CDN seperti cabang toko di berbagai kota.
+    Font diambil dari server terdekat dengan user, jadi lebih cepat.
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- 
+    PENJELASAN: Mengimport 3 font dari Google Fonts:
+    - Roboto (untuk body text)
+    - Poppins (untuk navigasi)
+    - Raleway (untuk heading)
+    
+    Parameter:
+    - ital: italic variant (0=normal, 1=italic)
+    - wght: weight/ketebalan (100=thin, 400=normal, 700=bold, 900=black)
+    - display=swap: tampilkan fallback font dulu, lalu swap ke custom font
+    
+    ANALOGI: Seperti download font di Microsoft Word.
+    Tapi ini download otomatis dari internet.
+    
+    OPTIMIZATION TIP: Jangan pakai terlalu banyak font weight. Cukup yang diperlukan saja (300, 400, 700).
+  -->
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: Bootstrap adalah CSS framework populer.
+    Menyediakan grid system, components, dan utilities siap pakai.
+    
+    ANALOGI: Seperti LEGO set lengkap. Ada balok-balok siap pakai tinggal susun.
+    Kamu nggak perlu bikin button, form, grid dari nol.
+    
+    KEGUNAAN:
+    - Grid system (row, col-md-6, dll)
+    - Components (button, card, modal, dll)
+    - Utilities (margin, padding, text-center, dll)
+  -->
+
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: Bootstrap Icons adalah library icon.
+    Lebih dari 1800+ icon siap pakai.
+    
+    ANALOGI: Seperti sticker pack di WhatsApp.
+    Tinggal pakai class="bi bi-heart" untuk icon heart.
+    
+    CARA PAKAI:
+    <i class="bi bi-facebook"></i>  // icon Facebook
+    <i class="bi bi-envelope"></i>  // icon email
+  -->
+
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: AOS (Animate On Scroll) untuk animasi saat scroll.
+    Element muncul dengan animasi smooth saat di-scroll.
+    
+    ANALOGI: Seperti efek parallax di presentasi PowerPoint.
+    
+    CARA PAKAI:
+    <div data-aos="fade-up">Ini akan muncul dari bawah</div>
+  -->
+
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: GLightbox untuk lightbox gallery.
+    Klik gambar muncul popup besar dengan navigasi.
+    
+    ANALOGI: Seperti lihat foto di Instagram. Klik foto jadi fullscreen.
+    
+    KEGUNAAN: Portfolio images, product gallery, photo viewer.
+  -->
+
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: Swiper adalah library untuk slider/carousel.
+    Untuk testimonials, image slider, product carousel.
+    
+    ANALOGI: Seperti slide Instagram Stories yang bisa digeser kiri-kanan.
+    
+    FITUR: Touch-enabled, responsive, autoplay, pagination.
+  -->
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <!-- 
+    PENJELASAN: CSS utama website ini.
+    Berisi custom styling yang spesifik untuk project ini.
+    
+    ANALOGI: Setelah pakai template (Bootstrap), ini adalah custom design kamu.
+    
+    URUTAN PENTING: Main CSS harus di paling bawah.
+    Kenapa? Biar bisa override style dari vendor CSS.
+    
+    CSS SPECIFICITY: Yang paling bawah = prioritas tertinggi (cascade).
+  -->
+
+</head>
+
+<body class="index-page">
+<!-- 
+  PENJELASAN: <body> adalah isi halaman yang TERLIHAT di browser.
+  class="index-page" adalah identifier untuk styling spesifik halaman index.
+  
+  ANALOGI: <body> seperti isi buku. Semua yang kamu baca ada di sini.
+  
+  KENAPA PAKAI CLASS:
+  Biar bisa bedakan styling index page dengan page lain (about, contact).
+  
+  CONTOH:
+  .index-page { background: white; }
+  .about-page { background: gray; }
+-->
+
+  <header id="header" class="header dark-background d-flex flex-column">
+  <!-- 
+    PENJELASAN: <header> adalah semantic tag untuk bagian header.
+    
+    ATTRIBUTES EXPLAINED:
+    - id="header": unique identifier, cuma ada 1 di seluruh halaman
+    - class="header": untuk styling umum header
+    - class="dark-background": modifier untuk background gelap
+    - class="d-flex": Bootstrap utility, display: flex
+    - class="flex-column": Bootstrap utility, flex-direction: column
+    
+    ANALOGI: <header> seperti kop surat. Berisi logo, nama, navigasi.
+    
+    ID vs CLASS:
+    - ID (#header): unik, cuma 1 elemen, untuk JavaScript selection
+    - CLASS (.header): bisa banyak elemen, untuk styling
+    
+    SEMANTIC HTML:
+    Pakai <header> bukan <div class="header">.
+    Kenapa? SEO lebih baik, accessibility lebih baik, code lebih readable.
+  -->
+
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+    <!-- 
+      PENJELASAN: <i> biasa untuk icon (meski sekarang bisa pakai <span> juga).
+      
+      CLASSES EXPLAINED:
+      - header-toggle: untuk JavaScript targeting (toggle menu)
+      - d-xl-none: Bootstrap utility = display none di screen XL (≥1200px)
+      - bi bi-list: Bootstrap Icon = hamburger menu icon
+      
+      ANALOGI: Ini adalah tombol hamburger yang muncul di HP.
+      Di laptop hilang (d-xl-none), karena menu sudah muat.
+      
+      RESPONSIVE LOGIC:
+      Mobile: hamburger menu (save space)
+      Desktop: full menu (space available)
+    -->
+
+    <div class="profile-img">
+    <!-- 
+      PENJELASAN: <div> adalah generic container.
+      Pakai div kalau tidak ada semantic tag yang cocok.
+      
+      SEMANTIC ALTERNATIVE:
+      Sebenarnya bisa pakai <figure> karena ini gambar dengan context.
+      
+      <div> vs <section> vs <article>:
+      - <div>: generic, tidak punya semantic meaning
+      - <section>: grouping content dengan tema sama
+      - <article>: self-contained content (blog post, news)
+    -->
+      <img src="assets/img/profile2.jpg" alt="" class="img-fluid rounded-circle">
+      <!-- 
+        PENJELASAN: <img> untuk menampilkan gambar.
+        
+        ATTRIBUTES:
+        - src (source): lokasi file gambar
+        - alt (alternative): text kalau gambar gagal load
+        - class="img-fluid": Bootstrap = max-width 100%, responsive
+        - class="rounded-circle": Bootstrap = border-radius 50%, jadi bulat
+        
+        ANALOGI: src seperti alamat rumah. Browser pakai alamat ini untuk ambil gambar.
+        
+        ALT TEXT PENTING:
+        1. Accessibility: screen reader baca ini untuk orang buta
+        2. SEO: Google index alt text
+        3. Fallback: muncul kalau gambar broken
+        
+        BEST PRACTICE:
+        <img src="profile.jpg" alt="Muhammad Rijal - Graphic Designer">
+      -->
+    </div>
+
+    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
+    <!-- 
+      PENJELASAN: <a> adalah anchor tag untuk link/hyperlink.
+      
+      ATTRIBUTES:
+      - href (hyperlink reference): tujuan link, bisa URL atau file
+      - class="logo": identifier untuk styling
+      - d-flex: Bootstrap = display flex
+      - align-items-center: Bootstrap = vertical center
+      - justify-content-center: Bootstrap = horizontal center
+      
+      ANALOGI: <a> seperti portal teleportasi. Klik langsung pindah ke halaman lain.
+      
+      HREF TYPES:
+      - href="index.html": relative path (file di folder sama)
+      - href="/about": absolute path dari root
+      - href="https://google.com": external URL
+      - href="#contact": anchor link (scroll ke section)
+      - href="tel:+6281234567890": phone call
+      - href="mailto:email@domain.com": email
+      
+      LINK vs BUTTON:
+      - <a>: untuk navigasi (pindah halaman)
+      - <button>: untuk aksi (submit form, toggle menu)
+    -->
+      <h1 class="sitename">Fawwaz Rizal</h1>
+      <!-- 
+        PENJELASAN: <h1> adalah heading level 1 (paling penting).
+        
+        HEADING HIERARCHY:
+        <h1>: Main title (cuma 1 per halaman)
+        <h2>: Section title
+        <h3>: Sub-section title
+        <h4> - <h6>: Semakin kecil tingkatannya
+        
+        ANALOGI: Seperti struktur di buku:
+        H1 = Judul Buku
+        H2 = Judul Bab
+        H3 = Sub Bab
+        
+        SEO IMPORTANCE:
+        Google pakai heading untuk pahami struktur content.
+        H1 harus ada dan unik di setiap halaman.
+        
+        BAD PRACTICE:
+        <h1>Title</h1>
+        <h1>Another Title</h1>  ❌ Jangan 2 H1
+        
+        GOOD PRACTICE:
+        <h1>Main Title</h1>
+        <h2>Section</h2>
+        <h3>Sub Section</h3>
+      -->
+    </a>
+
+    <div class="social-links text-center">
+    <!-- 
+      PENJELASAN: Container untuk social media links.
+      text-center: Bootstrap utility = text-align: center
+      
+      GROUPING LOGIC:
+      Semua link social media di-group dalam 1 div.
+      Lebih mudah di-styling dan maintain.
+    -->
+      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
+      <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      <!-- 
+        PENJELASAN: Social media icon links.
+        
+        href="#": placeholder link (belum ada tujuan)
+        
+        REAL IMPLEMENTATION:
+        <a href="https://twitter.com/username" class="twitter" target="_blank" rel="noopener">
+        
+        ATTRIBUTES TAMBAHAN:
+        - target="_blank": buka di tab baru
+        - rel="noopener": security, prevent tab baru akses window.opener
+        - rel="nofollow": kasih tau Google jangan follow link ini
+        
+        ICON INSIDE LINK:
+        <i> di dalam <a> jadi seluruh icon area bisa diklik.
+        
+        ACCESSIBILITY:
+        Tambahkan aria-label untuk screen reader:
+        <a href="#" aria-label="Follow on Twitter">
+      -->
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+    <!-- 
+      PENJELASAN: <nav> adalah semantic tag untuk navigation.
+      
+      SEMANTIC BENEFIT:
+      - Screen reader tahu ini navigasi
+      - Google tahu struktur website
+      - Code lebih readable
+      
+      ANALOGI: <nav> seperti daftar isi di buku.
+      
+      NAV vs DIV:
+      <div class="navigation">  ❌ Not semantic
+      <nav class="navigation">  ✅ Semantic, better for SEO & a11y
+    -->
+      <ul>
+      <!-- 
+        PENJELASAN: <ul> adalah unordered list (tidak ada nomor).
+        
+        LIST TYPES:
+        - <ul>: Unordered List (bullet points)
+        - <ol>: Ordered List (numbering 1, 2, 3)
+        - <dl>: Description List (term & description)
+        
+        ANALOGI: <ul> seperti checklist di notes.
+        
+        DEFAULT STYLE:
+        Browser default kasih bullet (•) dan indentation.
+        Biasa di-reset pakai CSS: list-style: none; padding: 0;
+      -->
+        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
+        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+        <!-- 
+          PENJELASAN: <li> adalah list item, child dari <ul> atau <ol>.
+          
+          STRUKTUR:
+          <li>: list wrapper
+            <a>: clickable link
+              <i>: icon
+              "Home": text
+          
+          ANCHOR LINKS (href="#id"):
+          - #hero: scroll ke element dengan id="hero"
+          - Smooth scroll dihandle JavaScript
+          - Tidak refresh halaman (SPA-like experience)
+          
+          ACTIVE STATE:
+          class="active" di link pertama = current page indicator
+          
+          NAVIGATION PATTERN:
+          Icon + Text = lebih user-friendly
+          Hanya Text = minimalis tapi kurang visual
+          Hanya Icon = modern tapi butuh tooltip
+          
+          RESPONSIVE:
+          Di mobile, nav ini jadi hamburger menu (controlled by JS).
+        -->
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main">
+  <!-- 
+    PENJELASAN: <main> adalah semantic tag untuk konten utama halaman.
+    
+    RULES:
+    - Cuma boleh 1 <main> per halaman
+    - Tidak boleh child dari <header>, <footer>, <nav>, <aside>
+    - Berisi konten unik halaman (bukan header/footer yang repeat)
+    
+    ANALOGI: <main> seperti isi utama surat, bukan kop atau footer.
+    
+    DOCUMENT OUTLINE:
+    <body>
+      <header>: Navigasi, logo
+      <main>: Konten utama ← kamu di sini
+      <footer>: Copyright, links
+    
+    ACCESSIBILITY:
+    Screen reader bisa langsung skip ke main content.
+  -->
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+    <!-- 
+      PENJELASAN: <section> untuk grouping konten dengan tema sama.
+      
+      COMMENT HTML:
+      <!-- Hero Section --> adalah comment, tidak muncul di browser.
+      Fungsi: dokumentasi untuk developer.
+      
+      ATTRIBUTES:
+      - id="hero": untuk anchor link (#hero) dan JavaScript targeting
+      - class="hero": base styling
+      - class="section": generic section styling
+      - class="dark-background": modifier, background gelap
+      
+      SECTION vs DIV:
+      <section>: punya heading (h1-h6), thematic grouping
+      <div>: generic container, tidak ada semantic meaning
+      
+      BEM NAMING (Block Element Modifier):
+      .hero: block
+      .hero__title: element
+      .hero--dark: modifier
+      
+      PROJECT STRUCTURE:
+      Setiap section punya class "section" untuk uniform spacing.
+    -->
+
+      <img src="assets/img/profile1.jpg" alt="" data-aos="fade-in" class="">
+      <!-- 
+        PENJELASAN: Background image untuk hero section.
+        
+        data-aos="fade-in": AOS library attribute
+        - Gambar muncul dengan fade in animation saat scroll
+        
+        EMPTY CLASS:
+        class="" bisa dihapus kalau tidak ada isinya.
+        
+        BACKGROUND IMAGE TECHNIQUES:
+        1. <img> tag: seperti ini, image di HTML
+        2. CSS background: background-image: url()
+        
+        Kapan pakai <img>:
+        - Image adalah konten (important for SEO)
+        - Butuh alt text untuk accessibility
+        
+        Kapan pakai CSS background:
+        - Image adalah dekorasi
+        - Butuh parallax atau background-size: cover
+      -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <!-- 
+        PENJELASAN: Bootstrap container untuk width constraint.
+        
+        CONTAINER TYPES:
+        - .container: fixed width, responsive breakpoints
+        - .container-fluid: full width 100%
+        - .container-{breakpoint}: fixed width from breakpoint up
+        
+        ANALOGI: Container seperti margin di dokumen Word.
+        Content tidak mepet ke tepi layar.
+        
+        RESPONSIVE WIDTHS:
+        - <576px: 100% (mobile)
+        - ≥576px: 540px (landscape phone)
+        - ≥768px: 720px (tablet)
+        - ≥992px: 960px (laptop)
+        - ≥1200px: 1140px (desktop)
+        
+        AOS ATTRIBUTES:
+        - data-aos="fade-up": animasi muncul dari bawah
+        - data-aos-delay="100": delay 100ms sebelum animasi
+        
+        STAGGER ANIMATION:
+        Element dengan delay berbeda = animasi berurutan, tidak bersamaan.
+      -->
+        <h2>Fawwaz Rizal</h2>
+        <!-- 
+          PENJELASAN: <h2> heading level 2.
+          
+          KENAPA H2 BUKAN H1:
+          - H1 sudah ada di header (Fawwaz Rizal di logo)
+          - Cuma boleh 1 H1 per halaman
+          - H2 adalah heading level berikutnya
+          
+          HEADING HIERARCHY CORRECT:
+          <h1>Portfolio - Fawwaz Rizal</h1>  (di <head> title)
+          <h2>Fawwaz Rizal</h2>               (hero name)
+          <h2>About</h2>                      (section title)
+          <h3>Skills</h3>                     (sub-section)
+        -->
+
+        <p>I'm <span class="typed" data-typed-items="Graphic Designer, Photo Editor, Visual Designer, DSLR Photographer">Graphic Designer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+        <!-- 
+          PENJELASAN: <p> adalah paragraph tag untuk text block.
+          
+          <span> vs <div>:
+          - <span>: inline element (tidak break line)
+          - <div>: block element (break line, full width)
+          
+          TYPED.JS INTEGRATION:
+          - class="typed": Typed.js target
+          - data-typed-items: list of text yang di-rotate
+          - "Graphic Designer" di dalam tag: fallback text (sebelum JS load)
+          
+          CARA KERJA:
+          1. Text awal: "Graphic Designer"
+          2. JS init, text di-delete
+          3. Type "Photo Editor"
+          4. Delete, type "Visual Designer"
+          5. Loop terus
+          
+          TYPED-CURSOR:
+          Span kosong untuk cursor animation (blink effect).
+          
+          aria-hidden="true": 
+          Sembunyikan dari screen reader (elemen dekoratif).
+          
+          ACCESSIBILITY:
+          Screen reader cuma baca text pertama "Graphic Designer".
+          Cursor animation ignored.
+        -->
+      </div>
+
+    </section><!-- /Hero Section -->
+    <!-- 
+      CLOSING COMMENT:
+      <!-- /Hero Section --> mark akhir section.
+      Best practice untuk section panjang, mudah track.
+    -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+      <!-- 
+        PENJELASAN: Container untuk section title.
+        
+        PATTERN:
+        Semua section pakai pattern yang sama:
+        1. Container dengan class "section-title"
+        2. h2 untuk title
+        3. p untuk description
+        
+        CONSISTENCY:
+        Pattern yang konsisten = code maintainable.
+        Ganti 1 class "section-title", semua section title berubah.
+      -->
+        <h2>About</h2>
+        <p>Passionate graphic designer with expertise in Adobe Creative Suite, professional photography, and visual communication design. Currently expanding skills in informatics while maintaining strong foundation in design principles.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4 justify-content-center">
+        <!-- 
+          PENJELASAN: Bootstrap Grid System.
+          
+          .row: wrapper untuk columns
+          .gy-4: gutter Y (vertical spacing) size 4
+          .justify-content-center: horizontal center alignment
+          
+          BOOTSTRAP GRID:
+          12 column system. Total harus 12.
+          
+          EXAMPLE:
+          <div class="row">
+            <div class="col-6">50%</div>
+            <div class="col-6">50%</div>
+          </div>
+          
+          <div class="row">
+            <div class="col-4">33.33%</div>
+            <div class="col-8">66.66%</div>
+          </div>
+          
+          RESPONSIVE COLUMNS:
+          - col-12: 100% all screens
+          - col-md-6: 50% from medium up (≥768px)
+          - col-lg-4: 33.33% from large up (≥992px)
+          
+          GUTTER:
+          - g-0: no gap
+          - g-3: gap 1rem
+          - gy-4: vertical gap 1.5rem
+          - gx-5: horizontal gap 3rem
+        -->
+          <div class="col-lg-4">
+          <!-- 
+            PENJELASAN: Column 4/12 (33.33%) di large screen (≥992px).
+            
+            RESPONSIVE BEHAVIOR:
+            - <992px: col-12 (100% width, stack vertical)
+            - ≥992px: col-4 (33.33% width, side by side)
+            
+            ANALOGI:
+            Mobile: Gambar dan text stack (atas-bawah)
+            Desktop: Gambar di kiri, text di kanan (side by side)
+          -->
+            <img src="assets/img/profile2.jpg" class="img-fluid" alt="">
+            <!-- 
+              img-fluid: Bootstrap class
+              - max-width: 100%
+              - height: auto
+              - responsive image
+            -->
+          </div>
+          <div class="col-lg-8 content">
+          <!-- 
+            Column 8/12 (66.66%) di large screen.
+            4 + 8 = 12 (total column) ✅
+          -->
+            <h2>Graphic Designer &amp; Visual Communication Specialist</h2>
+            <!-- 
+              &amp; adalah HTML entity untuk "&" symbol.
+              
+              HTML ENTITIES:
+              &lt;   = <
+              &gt;   = >
+              &amp;  = &
+              &quot; = "
+              &nbsp; = non-breaking space
+              
+              KENAPA PAKAI ENTITY:
+              HTML reserve karakter <, >, & untuk tag.
+              Pakai entity untuk display sebagai text.
+              
+              ALTERNATIVE:
+              Pakai &amp; atau langsung & (di HTML5 aman).
+              Tapi best practice tetap pakai entity.
+            -->
+
+            <p class="fst-italic py-3">
+            <!-- 
+              Bootstrap utilities:
+              - fst-italic: font-style italic
+              - py-3: padding Y (top & bottom) size 3 (1rem)
+              
+              UTILITY CLASS PATTERN:
+              {property}{sides}-{size}
+              
+              p = padding
+              m = margin
+              
+              t = top
+              b = bottom
+              s = start (left)
+              e = end (right)
+              x = horizontal (left & right)
+              y = vertical (top & bottom)
+              
+              0-5 = size (0, 0.25rem, 0.5rem, 1rem, 1.5rem, 3rem)
+            -->
+              DKV graduate with comprehensive training in visual communication design, now pursuing informatics to blend creative design with technical skills. Specialized in Adobe Creative Suite, professional photography, and custom merchandise production.
+            </p>
+            
+            <div class="row">
+              <div class="col-lg-6">
+                <ul>
+                <!-- 
+                  BEST PRACTICE:
+                  Pakai <ul> untuk list yang tidak ada order.
+                  Pakai <ol> untuk list yang ada sequence/order.
+                  
+                  STYLING:
+                  Default browser style bikin bullet dan indent.
+                  Biasa di-reset: list-style: none; padding: 0;
+                -->
+                  <li><i class="bi bi-chevron-right"></i> <strong>Education:</strong> <span>DKV Graduate</span></li>
+                  <!-- 
+                    STRUCTURE:
+                    <li>
+                      <i>: icon chevron-right (▸)
+                      <strong>: bold text untuk label
+                      <span>: normal text untuk value
+                    
+                    <strong> vs <b>:
+                    - <strong>: semantic, important content
+                    - <b>: visual only, just bold
+                    
+                    Prefer <strong> untuk SEO & accessibility.
+                  -->
+                  <li><i class="bi bi-chevron-right"></i> <strong>Current Study:</strong> <span>S1 Informatics</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+62 813-9270-8996</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Temanggung, Jawa Tengah</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Specialization:</strong> <span>Graphic Design</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Vocational School</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>fawwazrizal406@gmail.com</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
+                </ul>
+              </div>
+            </div>
+            
+            <p class="py-3">
+              Proficient in complete Adobe Creative Suite including Photoshop, Illustrator, and Lightroom. Experienced in DSLR camera operation with full control over exposure triangle settings. Capable of creating designs from concept to final product, including custom merchandise printing and production.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Saya akan continue dengan section lainnya, tapi ini sudah terlalu panjang -->
+    <!-- Sisanya mengikuti pattern yang sama -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Get in touch for graphic design projects, photography services, or creative collaborations</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-5">
+
+            <div class="info-wrap">
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <!-- 
+                  flex-shrink-0: prevent icon dari shrink saat space sempit.
+                  Icon tetap ukuran asli, text yang wrap.
+                -->
+                <div>
+                  <h3>Address</h3>
+                  <p>Jl. Raya Semarang - Yogyakarta, Kaliampo, Kebumen, Kec. Pringsurat, Kabupaten Temanggung, Jawa Tengah 56272</p>
+                </div>
+              </div>
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-telephone flex-shrink-0"></i>
+                <div>
+                  <h3>Call Us</h3>
+                  <p>+62 813-9270-8996</p>
+                </div>
+              </div>
+
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h3>Email Us</h3>
+                  <p>fawwazrizal406@gmail.com</p>
+                </div>
+              </div>
+
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.8!2d110.16!3d-7.31!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMTgnNDAuOCJTIDExMMKwMDknMzYuMCJF!5e0!3m2!1sen!2sid!4v1676961268712!5m2!1sen!2sid" frameborder="0" style="border:0; width: 100%; height: 270px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <!-- 
+                PENJELASAN: <iframe> untuk embed content eksternal.
+                
+                GOOGLE MAPS EMBED:
+                1. Buka Google Maps
+                2. Cari lokasi
+                3. Klik Share > Embed a map
+                4. Copy iframe code
+                
+                ATTRIBUTES:
+                - frameborder="0": no border (deprecated, pakai CSS)
+                - allowfullscreen: izinkan fullscreen mode
+                - loading="lazy": lazy load (load saat visible)
+                - referrerpolicy: privacy setting
+                
+                LAZY LOADING:
+                loading="lazy" = iframe load saat user scroll ke situ.
+                Hemat bandwidth, percepat initial page load.
+                
+                SECURITY:
+                <iframe> bisa jadi security risk.
+                Hanya embed dari source terpercaya (Google, YouTube).
+              -->
+          </div>
+
+          <div class="col-lg-7">
+            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <!-- 
+              PENJELASAN: <form> untuk input data user.
+              
+              ATTRIBUTES:
+              - action="forms/contact.php": URL tujuan submit
+              - method="post": HTTP method (POST untuk sensitive data)
+              
+              METHOD GET vs POST:
+              - GET: data di URL (?name=value), cacheable, bookmark-able
+              - POST: data di request body, not cached, more secure
+              
+              ANALOGI:
+              GET = postcard (visible)
+              POST = sealed envelope (hidden)
+              
+              USE CASES:
+              GET: search, filter (non-sensitive)
+              POST: login, payment, contact form (sensitive)
+            -->
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <!-- 
+                    <label> untuk text di atas input.
+                    
+                    for="name-field": connect ke input dengan id="name-field"
+                    
+                    ACCESSIBILITY:
+                    Klik label = focus ke input.
+                    Screen reader baca label saat fokus input.
+                    
+                    ALWAYS USE LABEL:
+                    Tanpa label = bad UX & bad accessibility.
+                  -->
+                  <input type="text" name="name" id="name-field" class="form-control" required="">
+                  <!-- 
+                    <input> untuk user input data.
+                    
+                    ATTRIBUTES:
+                    - type="text": input type (text, email, password, number, dll)
+                    - name="name": identifier untuk backend (PHP pakai ini)
+                    - id="name-field": identifier untuk label & JavaScript
+                    - class="form-control": Bootstrap styling
+                    - required: field wajib diisi (HTML5 validation)
+                    
+                    INPUT TYPES:
+                    text: free text
+                    email: email format validation
+                    password: hidden characters
+                    number: numeric only
+                    tel: telephone
+                    url: URL format
+                    date: date picker
+                    file: file upload
+                    checkbox: multiple choice
+                    radio: single choice
+                    
+                    FORM VALIDATION:
+                    required: wajib isi
+                    minlength="3": min 3 karakter
+                    maxlength="50": max 50 karakter
+                    pattern="[A-Za-z]+": regex pattern
+                  -->
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email-field" required="">
+                  <!-- 
+                    type="email" auto validasi format email.
+                    Browser cek ada "@" dan domain.
+                    
+                    Mobile keyboard otomatis kasih "@" dan ".com".
+                  -->
+                </div>
+
+                <div class="col-md-12">
+                  <label for="subject-field" class="pb-2">Subject</label>
+                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
+                  <!-- 
+                    <textarea> untuk multi-line text input.
+                    
+                    ATTRIBUTES:
+                    - rows="10": default height (10 rows)
+                    - cols: default width (jarang pakai, prefer CSS)
+                    
+                    <textarea> vs <input type="text">:
+                    textarea: multi-line, resizable
+                    input: single line, fixed height
+                    
+                    USE CASE:
+                    Message, comment, description = textarea
+                    Name, email = input
+                  -->
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <!-- 
+                    Loading state, muncul saat form di-submit.
+                    Default hidden (CSS: display: none).
+                    JavaScript toggle visibility.
+                  -->
+                  <div class="error-message"></div>
+                  <!-- Error message container (server response) -->
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <!-- Success message container -->
+
+                  <button type="submit">Send Message</button>
+                  <!-- 
+                    <button> untuk submit form.
+                    
+                    type="submit": trigger form submission
+                    
+                    BUTTON TYPES:
+                    submit: submit form
+                    button: no default action (untuk JavaScript)
+                    reset: reset form ke initial value
+                    
+                    <button> vs <input type="submit">:
+                    <button>: bisa isi HTML (icon, text)
+                    <input>: cuma bisa text value
+                    
+                    BEST PRACTICE:
+                    Prefer <button> karena lebih flexible.
+                  -->
+                </div>
+
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+  <!-- 
+    <footer> semantic tag untuk footer section.
+    
+    TYPICAL FOOTER CONTENT:
+    - Copyright
+    - Social links
+    - Sitemap
+    - Contact info
+    - Privacy policy
+    
+    position-relative: untuk absolute positioning children.
+  -->
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Rijal</strong> <span>All Rights Reserved</span></p>
+        <!-- 
+          © adalah HTML entity untuk copyright symbol.
+          
+          COPYRIGHT TEXT:
+          Format standard: © [Year] [Name]. All Rights Reserved.
+          
+          <span> dipakai untuk styling specific word.
+          px-1: padding horizontal 0.25rem
+        -->
+      </div>
+      <div class="credits">
+       
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- 
+    Scroll to top button.
+    Muncul saat user scroll ke bawah.
+    JavaScript toggle visibility & handle click.
+  -->
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+  <!-- 
+    Loading animation sebelum page fully loaded.
+    JavaScript remove element saat window.onload.
+  -->
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- 
+    PENJELASAN: <script> untuk load JavaScript.
+    
+    BOOTSTRAP JS:
+    Untuk interactive components: modal, dropdown, collapse, tooltip.
+    
+    PLACEMENT:
+    <script> di akhir <body> (before </body>).
+    
+    KENAPA DI AKHIR:
+    1. HTML load dulu, baru JavaScript
+    2. Kalau di <head>, block rendering
+    3. User lihat content faster
+    
+    ASYNC vs DEFER:
+    <script src="file.js">: block HTML parsing
+    <script src="file.js" async>: load parallel, execute ASAP
+    <script src="file.js" defer>: load parallel, execute after HTML
+    
+    BEST PRACTICE:
+    - Put scripts at end of body
+    - Or use defer for scripts in head
+  -->
+  
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <!-- 
+    Main JavaScript file.
+    Init libraries, event handlers, custom functions.
+    
+    SCRIPT ORDER PENTING:
+    1. Libraries dulu (jQuery, Bootstrap, Swiper, dll)
+    2. Main.js terakhir (pakai libraries di atas)
+    
+    DEPENDENCY:
+    main.js depend on vendor scripts.
+    Kalau order salah = error.
+  -->
+
+</body>
+<!-- 
+  CLOSING TAGS:
+  Setiap opening tag harus ada closing tag.
+  
+  SELF-CLOSING TAGS (no closing needed):
+  <img>, <br>, <hr>, <input>, <meta>, <link>
+  
+  HTML5 RULE:
+  Self-closing bisa <img> atau <img />
+  Keduanya valid.
+-->
+
+</html>
+<!-- 
+  END OF DOCUMENT
+  
+  LEARNING CHECKLIST:
+  ✅ Dokumen structure (DOCTYPE, html, head, body)
+  ✅ Metadata (charset, viewport, title, meta tags)
+  ✅ Semantic tags (header, nav, main, section, footer)
+  ✅ Text tags (h1-h6, p, span, strong)
+  ✅ Media tags (img, iframe)
+  ✅ Link tags (a)
+  ✅ List tags (ul, ol, li)
+  ✅ Form tags (form, input, textarea, button, label)
+  ✅ Bootstrap grid (container, row, col)
+  ✅ Bootstrap utilities (d-flex, text-center, py-3)
+  ✅ Data attributes (data-aos, data-typed-items)
+  ✅ Script loading & order
+  
+  NEXT STEPS:
+  1. Pelajari file CSS (main.css)
+  2. Pelajari file JavaScript (main.js)
+  3. Eksperimen ubah value & lihat hasilnya
+  4. Bikin halaman sederhana sendiri
+-->

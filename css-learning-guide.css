@@ -1,0 +1,990 @@
+/* 
+==============================================
+CSS LEARNING GUIDE - MAIN STYLESHEET
+==============================================
+
+APA ITU CSS?
+CSS (Cascading Style Sheets) adalah bahasa untuk styling HTML.
+
+ANALOGI:
+HTML = Kerangka rumah (struktur)
+CSS = Cat, wallpaper, furniture (tampilan)
+
+CARA KERJA:
+Selector { property: value; }
+
+.button {
+  color: blue;        ← property: value;
+  font-size: 16px;    ← property: value;
+}
+
+==============================================
+*/
+
+/* 
+==============================================
+SECTION 1: CSS VARIABLES (Custom Properties)
+==============================================
+
+CSS Variables menyimpan value yang bisa dipakai ulang.
+
+ANALOGI: 
+Seperti variabel di matematika. x = 10, jadi x + 5 = 15.
+Ganti x = 20, otomatis x + 5 = 25.
+
+SYNTAX:
+--variable-name: value;
+
+USAGE:
+color: var(--variable-name);
+
+KEUNTUNGAN:
+- Ganti 1 tempat, semua berubah
+- Konsistensi warna/font
+- Mudah maintenance
+*/
+
+/* Fonts */
+:root {
+  /* 
+    :root adalah selector untuk <html> element (top level).
+    Variabel di :root bisa diakses dari mana saja (global).
+    
+    FONT STACK:
+    Fallback fonts dari kiri ke kanan.
+    Kalau "Roboto" gagal load, pakai "system-ui", dst.
+    
+    ANALOGI: Seperti pilihan makanan.
+    Mau pizza (Roboto), kalau habis makan burger (system-ui).
+  */
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Raleway",  sans-serif;
+  --nav-font: "Poppins",  sans-serif;
+}
+
+/* 
+Global Colors 
+
+PENJELASAN:
+Color variables untuk konsistensi theme.
+Ganti 1 variable, seluruh website berubah warna.
+
+COLOR THEORY:
+- background-color: warna dasar halaman
+- default-color: warna text utama
+- heading-color: warna heading (h1, h2, dll)
+- accent-color: warna brand (button, link)
+- surface-color: warna background elemen (card, box)
+- contrast-color: warna text di atas accent color
+
+TIPS:
+Accent color harus kontras dengan background.
+Pakai tools: coolors.co, color.adobe.com
+*/
+:root { 
+  --background-color: #ffffff; /* Putih - background utama */
+  --default-color: #272829;    /* Abu gelap - text utama */
+  --heading-color: #050d18;    /* Hitam - heading */
+  --accent-color: #149ddd;     /* Biru - brand color */
+  --surface-color: #ffffff;    /* Putih - card background */
+  --contrast-color: #ffffff;   /* Putih - text di button */
+}
+
+/* 
+Nav Menu Colors 
+
+PENJELASAN:
+Warna khusus navigasi, terpisah dari global color.
+
+KENAPA TERPISAH:
+Navigation punya banyak state (normal, hover, active).
+Lebih mudah manage dengan variables sendiri.
+*/
+:root {
+  --nav-color: #a8a9b4;                    /* Abu terang - normal state */
+  --nav-hover-color: #ffffff;              /* Putih - hover state */
+  --nav-mobile-background-color: #040b14;  /* Hitam - mobile menu */
+  --nav-dropdown-background-color: #040b14; /* Hitam - dropdown */
+  --nav-dropdown-color: #a8a9b4;           /* Abu - dropdown text */
+  --nav-dropdown-hover-color: #ffffff;     /* Putih - dropdown hover */
+}
+
+/* 
+Color Presets (Utility Classes)
+
+PENJELASAN:
+Classes yang override global colors.
+
+CARA PAKAI:
+<section class="light-background">
+  Ini jadi background terang
+</section>
+
+ANALOGI:
+Seperti filter Instagram. 1 click, warna langsung berubah.
+*/
+
+.light-background {
+  --background-color: #f4fafd;  /* Biru muda */
+  --surface-color: #ffffff;      /* Putih */
+}
+
+.dark-background {
+  --background-color: #040b14;  /* Hitam */
+  --default-color: #ffffff;      /* Putih - text jadi putih */
+  --heading-color: #ffffff;      /* Putih - heading putih */
+  --surface-color: #151f2b;      /* Abu gelap */
+  --contrast-color: #ffffff;     /* Putih */
+}
+
+/* 
+==============================================
+SECTION 2: SMOOTH SCROLL
+==============================================
+*/
+
+:root {
+  scroll-behavior: smooth;
+}
+/* 
+PENJELASAN:
+Scroll jadi smooth animation, bukan instant jump.
+
+GUNANYA:
+Saat klik anchor link (#about), scroll smooth ke section.
+
+TANPA INI:
+Scroll langsung loncat (jarring).
+
+DENGAN INI:
+Scroll smooth seperti slide (user-friendly).
+*/
+
+/*
+==============================================
+SECTION 3: GENERAL STYLING
+==============================================
+
+Base styling untuk semua elemen.
+*/
+
+body {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  font-family: var(--default-font);
+}
+/* 
+PENJELASAN:
+Styling untuk <body> = styling untuk seluruh halaman.
+
+INHERITANCE:
+Properties di body diturunkan ke child elements.
+Semua text otomatis pakai --default-color dan --default-font.
+
+ANALOGY:
+Body styling = aturan dress code di kantor.
+Semua orang ikut aturan, kecuali ada override.
+
+CSS INHERITANCE:
+Font, color, text-align = inherited
+Margin, padding, border = NOT inherited
+*/
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+/* 
+PENJELASAN:
+Styling untuk semua <a> tag (links).
+
+PROPERTIES:
+- color: warna link = accent color (biru)
+- text-decoration: none = hapus underline default
+- transition: 0.3s = animasi smooth 0.3 detik
+
+TRANSITION:
+Smooth animation saat property berubah.
+Contoh: color berubah dari biru ke pink saat hover.
+
+SYNTAX:
+transition: property duration timing-function delay;
+transition: all 0.3s ease 0s;
+
+SHORTHAND:
+transition: 0.3s; = transition: all 0.3s ease 0s;
+*/
+
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+/* 
+PENJELASAN:
+Styling saat mouse hover di atas link.
+
+PSEUDO-CLASS :hover:
+State saat user hover element.
+
+OTHER PSEUDO-CLASSES:
+:active - saat diklik
+:focus - saat keyboard focus
+:visited - link yang sudah dikunjungi
+:first-child - child pertama
+:last-child - child terakhir
+:nth-child(2) - child ke-2
+
+COLOR-MIX():
+CSS function untuk mix 2 warna.
+color-mix(in srgb, blue, white 50%) = biru + putih 50% = biru muda
+
+ANALOGI:
+Seperti mix cat. Biru + putih = biru muda.
+
+PARAMETER:
+in srgb: color space (RGB, HSL, dll)
+var(--accent-color): warna 1
+transparent 25%: warna 2 dengan opacity
+
+HASIL:
+Accent color jadi 25% lebih transparent (lighter).
+*/
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  font-family: var(--heading-font);
+}
+/* 
+PENJELASAN:
+Styling untuk semua heading (h1 sampai h6).
+
+MULTIPLE SELECTORS:
+Koma (,) = OR operator.
+h1, h2, h3 = target h1 OR h2 OR h3.
+
+ANALOGI:
+Seperti broadcast message ke grup.
+1 message, semua orang dapat.
+
+DRY PRINCIPLE:
+Don't Repeat Yourself.
+Jangan tulis 6x, cukup 1x untuk semua heading.
+
+BAD:
+h1 { color: black; }
+h2 { color: black; }
+h3 { color: black; }
+
+GOOD:
+h1, h2, h3 { color: black; }
+*/
+
+/* 
+==============================================
+SECTION 4: PHP EMAIL FORM MESSAGES
+==============================================
+*/
+
+.php-email-form .error-message {
+  display: none;
+  background: #df1529;
+  color: #ffffff;
+  text-align: left;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+/* 
+PENJELASAN:
+Styling untuk error message di contact form.
+
+DESCENDANT SELECTOR:
+.php-email-form .error-message
+= .error-message yang ada di dalam .php-email-form
+
+SPACE = DESCENDANT:
+.parent .child = child inside parent (any level)
+
+SPECIFICITY:
+Lebih spesifik = prioritas lebih tinggi.
+.php-email-form .error-message (2 class) > .error-message (1 class)
+
+DISPLAY: NONE:
+Element hidden (tidak tampil, tidak ambil space).
+
+VISIBILITY vs DISPLAY:
+display: none; = hilang total, tidak ambil space
+visibility: hidden; = invisible tapi tetap ambil space
+
+ANALOGI:
+display: none = Harry Potter pakai jubah gaib + teleport
+visibility: hidden = Harry Potter pakai jubah gaib saja
+*/
+
+.php-email-form .sent-message {
+  display: none;
+  color: #ffffff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+/* 
+Success message styling.
+Sama seperti error, tapi background hijau.
+
+COLOR PSYCHOLOGY:
+Merah = error, danger, stop
+Hijau = success, safe, go
+Kuning = warning, caution
+Biru = info, calm, trust
+*/
+
+.php-email-form .loading {
+  display: none;
+  background: var(--surface-color);
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 24px;
+}
+
+.php-email-form .loading:before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent-color);
+  border-top-color: var(--surface-color);
+  animation: php-email-form-loading 1s linear infinite;
+}
+/* 
+PENJELASAN:
+Loading spinner dengan CSS only.
+
+PSEUDO-ELEMENT ::before:
+Insert content BEFORE element.
+
+::before vs ::after:
+::before - content di awal
+::after - content di akhir
+
+CONTENT PROPERTY:
+content: "text"; = insert text
+content: ""; = empty (untuk shape)
+content: url(image.png); = insert image
+
+SPINNER TECHNIQUE:
+1. Bikin kotak (24x24px)
+2. Kasih border
+3. Border-top beda warna
+4. Border-radius: 50% (jadi bulat)
+5. Rotate dengan animation
+
+BORDER TRICK:
+border: 3px solid blue; = border semua sisi biru
+border-top-color: red; = override border top jadi merah
+
+MARGIN NEGATIVE:
+margin: 0 10px -6px 0;
+= top: 0, right: 10px, bottom: -6px, left: 0
+Negative margin = tarik element ke atas/kiri.
+*/
+
+@keyframes php-email-form-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* 
+PENJELASAN:
+@keyframes untuk define animation.
+
+ANIMATION STEPS:
+0% (start): rotate 0 derajat
+100% (end): rotate 360 derajat
+
+TRANSFORM: ROTATE():
+Rotasi element.
+rotate(45deg) = putar 45 derajat
+rotate(360deg) = putar 1 putaran penuh
+
+ANIMATION SYNTAX:
+@keyframes name {
+  from { } = 0%
+  to { } = 100%
+}
+
+OR
+
+@keyframes name {
+  0% { }
+  50% { }
+  100% { }
+}
+
+USAGE:
+animation: name duration timing-function iteration;
+animation: php-email-form-loading 1s linear infinite;
+
+PARAMETERS:
+1s = 1 detik
+linear = kecepatan konstan
+infinite = loop terus
+*/
+
+/*
+==============================================
+SECTION 5: HEADER
+==============================================
+*/
+
+.header {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 0 15px;
+  width: 300px;
+  transition: all ease-in-out 0.3s;
+  overflow-y: auto;
+  z-index: 997;
+  border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+/* 
+PENJELASAN:
+Sidebar navigation di sebelah kiri.
+
+POSITION: FIXED:
+Element tetap di posisi saat scroll.
+
+POSITION VALUES:
+static (default) - normal flow
+relative - offset dari posisi normal
+absolute - relative to positioned parent
+fixed - relative to viewport (tidak scroll)
+sticky - switch antara relative dan fixed
+
+COORDINATES:
+top: 0; left: 0; bottom: 0; = dari atas, kiri, bawah layar
+width: 300px; = lebar tetap 300px
+
+ANALOGI:
+position: fixed = sticker di layar monitor.
+Scroll apapun, sticker tetap di tempat.
+
+Z-INDEX:
+Kontrol layer/stack order.
+Semakin besar value = semakin di atas.
+
+z-index: 1; = layer 1
+z-index: 997; = layer 997 (di atas layer 1-996)
+
+OVERFLOW-Y: AUTO:
+Kalau content lebih tinggi dari container, muncul scrollbar vertical.
+
+OVERFLOW VALUES:
+visible (default) - content muncul di luar
+hidden - content di luar hidden
+scroll - always ada scrollbar
+auto - scrollbar muncul kalau perlu
+*/
+
+.header .profile-img img {
+  margin: 15px auto;
+  display: block;
+  width: 120px;
+  border: 8px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+/* 
+PENJELASAN:
+Profile image styling.
+
+DESCENDANT SELECTOR:
+.header .profile-img img
+= img di dalam .profile-img di dalam .header
+
+MARGIN: 15px auto:
+top/bottom: 15px
+left/right: auto (center horizontally)
+
+AUTO CENTERING:
+margin: 0 auto; = center block element
+(hanya work kalau ada width defined)
+
+ANALOGI:
+auto = "atur sendiri spacing-nya biar tengah"
+
+DISPLAY: BLOCK:
+<img> default inline.
+Jadiin block biar bisa pakai margin auto (center).
+
+BORDER:
+border: width style color;
+border: 8px solid blue;
+
+BORDER STYLES:
+solid - garis tegas
+dashed - garis putus-putus
+dotted - titik-titik
+double - garis ganda
+none - no border
+*/
+
+/* ... CSS continues ... */
+
+/*
+==============================================
+SECTION 6: BOX MODEL
+==============================================
+
+BOX MODEL adalah konsep fundamental CSS.
+
+SETIAP ELEMENT adalah BOX dengan:
+1. Content - isi element (text, image)
+2. Padding - space DALAM box (antara content & border)
+3. Border - garis tepi box
+4. Margin - space LUAR box (antara box & element lain)
+
+VISUALISASI:
++---------------------------+ ← Margin
+|  +---------------------+  | ← Border
+|  |  +--------------+   |  | ← Padding
+|  |  |   Content    |   |  |
+|  |  +--------------+   |  |
+|  +---------------------+  |
++---------------------------+
+
+ANALOGI:
+Content = barang di dalam kotak
+Padding = bubble wrap di dalam kotak
+Border = kotak itu sendiri
+Margin = jarak antar kotak
+
+SYNTAX:
+padding: 10px; = all sides
+padding: 10px 20px; = top/bottom | left/right
+padding: 10px 20px 30px; = top | left/right | bottom
+padding: 10px 20px 30px 40px; = top | right | bottom | left (clockwise)
+
+TIPS HAFAL:
+Bayangkan jam: 12, 3, 6, 9 (top, right, bottom, left)
+*/
+
+.stats .stats-item {
+  padding: 30px;
+  width: 100%;
+}
+/* 
+PADDING: 30px di semua sisi.
+WIDTH: 100% dari parent container.
+
+BOX-SIZING:
+Default: content-box (width = content saja)
+Better: border-box (width = content + padding + border)
+
+UBAH DEFAULT:
+* { box-sizing: border-box; }
+
+KENAPA BORDER-BOX LEBIH BAIK:
+width: 300px; padding: 20px;
+content-box: total width = 340px (300 + 20 + 20)
+border-box: total width = 300px (sudah include padding)
+
+ANALOGI:
+content-box = ukur isi kardus saja
+border-box = ukur kardus dari luar (lebih praktis)
+*/
+
+/*
+==============================================
+SECTION 7: FLEXBOX
+==============================================
+
+FLEXBOX untuk layout 1 dimensi (row atau column).
+
+MAIN CONCEPTS:
+- Flex Container (parent)
+- Flex Items (children)
+
+CONTAINER PROPERTIES:
+display: flex;
+flex-direction: row | column;
+justify-content: start | center | space-between;
+align-items: start | center | stretch;
+gap: 10px;
+
+ITEM PROPERTIES:
+flex: 1; (grow)
+align-self: center;
+
+ANALOGI:
+Flexbox seperti organize barang di rak.
+Container = rak
+Items = barang di rak
+*/
+
+.header {
+  /* ... other properties ... */
+  display: flex;
+  flex-direction: column;
+}
+/* 
+FLEXBOX COLUMN:
+Items disusun vertical (atas ke bawah).
+
+flex-direction VALUES:
+row (default) - horizontal (kiri ke kanan)
+row-reverse - horizontal (kanan ke kiri)
+column - vertical (atas ke bawah)
+column-reverse - vertical (bawah ke atas)
+
+JUSTIFY-CONTENT (main axis):
+flex-start - rata kiri/atas
+flex-end - rata kanan/bawah
+center - tengah
+space-between - space di antara
+space-around - space di sekitar
+space-evenly - space merata
+
+ALIGN-ITEMS (cross axis):
+flex-start - rata atas/kiri
+flex-end - rata bawah/kanan
+center - tengah
+stretch - rentangkan full
+baseline - rata baseline text
+*/
+
+/*
+==============================================
+SECTION 8: RESPONSIVE DESIGN
+==============================================
+
+MEDIA QUERIES untuk different screen sizes.
+
+BREAKPOINTS:
+Mobile: < 576px
+Tablet: 576px - 991px
+Desktop: > 992px
+
+SYNTAX:
+@media (condition) {
+  styles
+}
+*/
+
+@media (min-width: 1200px) {
+  .header~main,
+  .header~#footer {
+    margin-left: 300px;
+  }
+}
+/* 
+PENJELASAN:
+Di screen ≥1200px, main & footer geser 300px dari kiri.
+
+@media (min-width: 1200px):
+Applies saat screen width ≥ 1200px (desktop).
+
+SIBLING SELECTOR (~):
+.header ~ main = main yang saudara (sibling) dari .header
+
+SELECTORS:
+A B = descendant (B inside A)
+A > B = child (B direct child A)
+A + B = adjacent sibling (B right after A)
+A ~ B = general sibling (B sibling of A)
+
+KENAPA MARGIN-LEFT:
+Header fixed width 300px di kiri.
+Main content harus geser 300px biar tidak ketutupan.
+
+RESPONSIVE STRATEGY:
+Mobile: header hide (hamburger menu)
+Desktop: header show (sidebar), main content geser
+*/
+
+@media (max-width: 1199px) {
+  .header {
+    left: -100%;
+  }
+}
+/* 
+PENJELASAN:
+Di screen <1200px, header keluar layar (hide).
+
+left: -100%:
+Geser header ke kiri sejauh lebar sendiri (100%).
+Header tetap ada, cuma tidak visible.
+
+TOGGLE MENU:
+JavaScript toggle class "header-show".
+.header-show override left: -100% jadi left: 0.
+
+MOBILE UX:
+Default: header hide (save space)
+Click hamburger: header slide in
+Click link: header slide out
+*/
+
+/*
+==============================================
+SECTION 9: TRANSITIONS & ANIMATIONS
+==============================================
+
+TRANSITION:
+Smooth change saat property berubah (hover, click).
+
+ANIMATION:
+Complex, multi-step movement.
+
+TRANSITION SYNTAX:
+transition: property duration timing-function delay;
+
+TIMING FUNCTIONS:
+linear - kecepatan konstan
+ease (default) - slow start, fast, slow end
+ease-in - slow start
+ease-out - slow end
+ease-in-out - slow start & end
+cubic-bezier() - custom curve
+*/
+
+.scroll-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: -15px;
+  z-index: 99999;
+  background-color: var(--accent-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  transition: all 0.4s;
+}
+/* 
+SCROLL TO TOP BUTTON:
+Bulat, fixed di kanan bawah.
+
+VISIBILITY + OPACITY:
+visibility: hidden; = tidak visible, tidak clickable
+opacity: 0; = transparent
+
+KENAPA PAKAI KEDUANYA:
+visibility: hidden saja = instant hide (no animation)
+opacity: 0 + transition = fade out animation
+
+BORDER-RADIUS: 50px:
+Bikin element jadi bulat.
+50% atau > half of width/height = perfect circle.
+
+ANALOGI:
+border-radius = potong sudut kotak.
+50% = potong sampai jadi lingkaran.
+
+TRANSITION: all 0.4s:
+Semua property berubah smooth dalam 0.4 detik.
+*/
+
+.scroll-top.active {
+  visibility: visible;
+  opacity: 1;
+  bottom: 15px;
+}
+/* 
+ACTIVE STATE:
+JavaScript toggle class "active" saat scroll > 100px.
+
+CHANGES:
+visibility: hidden → visible
+opacity: 0 → 1
+bottom: -15px → 15px
+
+RESULT:
+Button fade in & slide up (smooth).
+
+CLASS TOGGLE PATTERN:
+1. Default state: hidden
+2. Add class: visible
+3. Transition: smooth change
+*/
+
+/*
+==============================================
+SECTION 10: ADVANCED SELECTORS
+==============================================
+
+ATTRIBUTE SELECTORS:
+[data-aos] - element dengan attribute data-aos
+[type="text"] - input dengan type text
+[href^="https"] - link starts with https
+[href$=".pdf"] - link ends with .pdf
+[class*="btn"] - class contains "btn"
+
+PSEUDO-ELEMENTS:
+::before - insert before content
+::after - insert after content
+::first-letter - first letter
+::first-line - first line
+::selection - user selection
+*/
+
+.portfolio .portfolio-content .portfolio-info {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: all ease-in-out 0.3s;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+}
+
+.portfolio .portfolio-content:hover .portfolio-info {
+  opacity: 1;
+}
+/* 
+HOVER OVERLAY EFFECT:
+Default: overlay hidden (opacity 0)
+Hover: overlay visible (opacity 1)
+
+INSET: 0:
+Shorthand untuk top, right, bottom, left = 0.
+Element cover full parent.
+
+RGBA COLOR:
+rgba(red, green, blue, alpha)
+rgba(0, 0, 0, 0.6) = hitam 60% opacity
+
+RGB vs RGBA:
+rgb(255, 0, 0) = merah (no transparency)
+rgba(255, 0, 0, 0.5) = merah 50% transparent
+
+OVERLAY PATTERN:
+1. Parent: position relative
+2. Overlay: position absolute, inset 0
+3. Default: opacity 0
+4. Hover parent: overlay opacity 1
+*/
+
+/*
+==============================================
+SECTION 11: CSS FUNCTIONS
+==============================================
+
+CALC():
+Hitung value dengan math.
+width: calc(100% - 300px);
+
+VAR():
+Pakai CSS variable.
+color: var(--accent-color);
+
+COLOR-MIX():
+Mix 2 warna.
+color-mix(in srgb, blue, white 50%);
+
+CLAMP():
+Responsive value dengan min & max.
+font-size: clamp(16px, 4vw, 24px);
+
+MIN() / MAX():
+Pilih value terkecil/terbesar.
+width: min(100%, 1200px);
+*/
+
+.section-title h2:after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent-color);
+  left: 0;
+  bottom: 0;
+}
+/* 
+UNDERLINE DECORATION:
+Garis biru di bawah heading.
+
+::after PSEUDO-ELEMENT:
+Insert element after h2 content.
+
+CONTENT: "":
+Empty content (untuk shape).
+
+POSITION: ABSOLUTE:
+Relative to h2 (h2 harus position: relative).
+
+DECORATIVE LINE:
+width: 50px; height: 3px; = garis horizontal
+background: blue; = warna garis
+left: 0; bottom: 0; = pojok kiri bawah
+
+ANALOGI:
+::after seperti sticker dekorasi di bawah text.
+*/
+
+/*
+==============================================
+BEST PRACTICES & TIPS
+==============================================
+
+1. NAMING CONVENTIONS:
+   - Use kebab-case: .main-header
+   - BEM: .block__element--modifier
+   - Semantic names: .card-title (not .blue-text)
+
+2. ORGANIZATION:
+   - Group related styles
+   - Comment sections clearly
+   - Order properties logically
+
+3. PERFORMANCE:
+   - Minimize selector depth (.a .b .c = slow)
+   - Avoid universal selector * (except reset)
+   - Use transform for animation (GPU accelerated)
+
+4. RESPONSIVE:
+   - Mobile-first approach
+   - Use relative units (rem, em, %)
+   - Media queries in ascending order
+
+5. MAINTAINABILITY:
+   - Use CSS variables for theme
+   - Avoid !important (unless necessary)
+   - Keep specificity low
+
+==============================================
+END OF CSS LEARNING GUIDE
+==============================================
+
+CHECKLIST:
+✅ CSS Variables
+✅ Selectors (class, id, descendant, pseudo)
+✅ Box Model (margin, padding, border)
+✅ Colors (hex, rgb, rgba, variables)
+✅ Flexbox layout
+✅ Positioning (static, relative, absolute, fixed)
+✅ Transitions & animations
+✅ Responsive design (media queries)
+✅ Pseudo-classes (:hover, :active)
+✅ Pseudo-elements (::before, ::after)
+
+NEXT STEPS:
+1. Eksperimen ubah values
+2. Buat component sendiri
+3. Pelajari JavaScript untuk interactivity
+4. Practice, practice, practice!
+
+==============================================
+*/
